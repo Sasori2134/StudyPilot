@@ -3,7 +3,7 @@ name = "studypilot"
 version = "0.1.0"
 description = ""
 authors = [
-    {name = "alex",email = "martiashviliako2@gmail.com"}
+    {name = "alex",email = "None"}
 ]
 readme = "README.md"
 requires-python = ">=3.14"

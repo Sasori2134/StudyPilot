@@ -7,8 +7,16 @@ WORKDIR /app
     
 COPY pyproject.toml poetry.lock README.md ./
 
-RUN pip install --no-cache-dir poetry && poetry --no-root install
+RUN pip install --no-cache-dir poetry && poetry config virtualenvs.in-project true &&\
+poetry --no-root install
 
-COPY . .
+RUN groupadd -r app &&\
+useradd -r -g app -m app
 
-CMD [ "poetry", "run", "uvicorn", "src.studypilot.app.main:app", "--host", "0.0.0.0", "--reload"]
+RUN chown app:app /app
+
+COPY --chown=app:app . .
+
+USER app
+
+CMD [ "poetry", "run", "uvicorn", "src.studypilot.app.main:app", "--host", "0.0.0.0"]
